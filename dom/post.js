@@ -1,9 +1,25 @@
-let posts = [];
+let posts = [
+  {
+    id:1,
+    title:'First post',
+    body:'testing first record'
+  },
+  {
+    id:2,
+    title:'Second post',
+    body:'testing second record'
+  }
+];
+
+
 let postList = document.querySelector("#postList");
 let postTitleInput = document.querySelector("#title");
 let postBodyInput = document.querySelector("#body");
 let mode = "save";
 let postId;
+
+showPosts();
+
 
 function onFormSubmit(event) {
   event.preventDefault(); //refresh hone se rokh doge
@@ -36,13 +52,13 @@ function showPosts() {
     let li = document.createElement("li");
     li.textContent = element.title + " " + element.body;
     li.setAttribute("class", 'list-group-item"');
-    li.appendChild(addUpdateButton());
-    li.appendChild(addDeleteButton());
+    li.appendChild(addUpdateButton(element));
+    li.appendChild(addDeleteButton(element));
     postList.appendChild(li);
   });
 }
 
-function addUpdateButton() {
+function addUpdateButton(element) {
   let updateButton = document.createElement("button");
   updateButton.textContent = "Update";
   updateButton.setAttribute("class", "btn btn-primary");
@@ -53,7 +69,7 @@ function addUpdateButton() {
   return updateButton;
 }
 
-function addDeleteButton() {
+function addDeleteButton(element) {
   //delete button
   let deletebutton = document.createElement("button");
   deletebutton.textContent = "Delete";
@@ -70,7 +86,6 @@ function deletePost(id) {
   showPosts();
 }
 
-showPosts();
 function findPostById(id) {
   let result = posts.find((post) => post.id == id);
   postTitleInput.value = result.title;
