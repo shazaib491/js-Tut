@@ -1,0 +1,62 @@
+// shallow copy 
+// deep copy 
+
+// let array = [1,2,3,[1,4,5]];
+
+// // let array2 = [...array];
+
+// let array2 = structuredClone(array);
+
+
+// console.log(array,'araay1')
+// console.log(array2,'array2')
+
+// array[1]=100;
+// array2[2]=1000;
+// array2[3][0]=20000;
+
+// console.log(array,'araay1')
+// console.log(array2,'array2')
+
+let obj={
+    id:'1',
+    name:'zubair',
+    email:'zubair@gmail.com',
+    details:{
+        age:12,
+        gender:'m'
+    }
+};
+
+let obj2=structuredClone(obj);
+
+obj2.id='123';
+obj2.details.age=15;
+console.log(obj)
+console.log(obj2);
+
+//javascript object notation 
+let array = [1,2,3,[1,4,5]];
+//convert object to json
+let obj12 = JSON.stringify(array);//imagine kra hamne ye dusre langugae se data rha 
+let obj3 = JSON.stringify(obj);
+
+
+// convert json to js object 
+let convertData = JSON.parse(obj12);
+
+console.log(convertData);
+let convertedObject = JSON.parse(obj3);
+console.log(convertedObject);
+
+localStorage.setItem("userObject",obj3);
+console.log(JSON.parse(localStorage.getItem("userObject")));
+
+
+// localStorage.setItem("username","shahzaib");
+
+// let username = localStorage.getItem("username");
+// console.log(username);
+// localStorage.removeItem("username");
+
+// localStorage.clear();
